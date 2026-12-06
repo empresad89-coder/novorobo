@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Verinovo — Verificação de segurança</title>
+  <meta name="description" content="Confirme que não é um robô para continuar." />
+  <link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Crect x='7' y='10' width='18' height='13' rx='4' fill='%23ffffff'/%3E%3Ccircle cx='12.5' cy='16.5' r='1.6' fill='%232563eb'/%3E%3Ccircle cx='19.5' cy='16.5' r='1.6' fill='%232563eb'/%3E%3Cpath d='M16 6.5V10' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-card: #ffffff;
+      --border-hairline: #e5e7eb;
+      --border-card: #d3d6da;
+      --border-checkbox: #8a8d91;
+      --text-primary: #1c1e21;
+      --text-secondary: #65676b;
+      --text-muted: #6b7280;
+      --blue-brand: #2563eb;
+      --blue-brand-hover: #1d4ed8;
+      --blue-tint: #eff6ff;
+      --error-ink: #b91c1c;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --focus-ring: rgba(37, 99, 235, 0.3);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Cabeçalho superior esquerdo + linha horizontal cinza-clara */
+    .site-header {
+      width: 100%;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-page);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+        14px max(20px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Área principal */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px max(16px, env(safe-area-inset-right))
+        max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+
+    .verify-wrapper {
+      width: 100%;
+      max-width: 396px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Cartão branco com borda fina cinza */
+    .verify-card {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    .verify-row {
+      width: 100%;
+      min-height: 76px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .checkbox-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
+      margin: -6px -4px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: inherit;
+      text-align: left;
+      min-height: 44px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: 4px;
+    }
+
+    .checkbox-trigger:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .checkbox-trigger[aria-disabled="true"] {
+      cursor: default;
+    }
+
+    .checkbox-box {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--border-checkbox);
+      border-radius: 2px;
+      background-color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .checkbox-trigger:hover .checkbox-box {
+      border-color: #4b5563;
+    }
+
+    .checkbox-box[data-state="verifying"] {
+      border-color: transparent;
+      background-color: transparent;
+    }
+
+    .checkbox-box[data-state="verified"] {
+      border-color: var(--blue-brand);
+      background-color: var(--blue-brand);
+    }
+
+    .checkbox-box[data-state="error"] {
+      border-color: var(--error-ink);
+    }
+
+    .checkbox-spinner {
+      width: 22px;
+      height: 22px;
+      border: 2.5px solid #dbeafe;
+      border-top-color: var(--blue-brand);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .checkbox-check {
+      width: 16px;
+      height: 16px;
+      color: #ffffff;
+      display: none;
+    }
+
+    .checkbox-box[data-state="verified"] .checkbox-check {
+      display: block;
+    }
+
+    .checkbox-label {
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    /* Ícone de segurança independente à direita + identificação abaixo */
+    .security-mark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: 58px;
+      user-select: none;
+    }
+
+    .security-icon {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .security-caption {
+      margin-top: 4px;
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    /* Slot para desafio interativo oficial Turnstile (aparece se necessário) */
+    .turnstile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      padding: 12px 14px;
+      background-color: #fafafa;
+    }
+
+    .turnstile-drawer.is-open {
+      display: block;
+    }
+
+    .turnstile-slot {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Zona de continuação e estado pós-validação */
+    .status-region {
+      min-height: 20px;
+    }
+
+    .status-note {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .continue-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      background-color: #ffffff;
+      animation: fade-in 0.2s ease-out both;
+    }
+
+    .continue-panel[hidden] {
+      display: none;
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .destination-info {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .destination-url {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .continue-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 4px;
+      background-color: var(--blue-brand);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .continue-btn:hover {
+      background-color: var(--blue-brand-hover);
+    }
+
+    .continue-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .error-box {
+      padding: 12px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--error-border);
+      background-color: var(--error-bg);
+      color: var(--error-ink);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .error-box[hidden] {
+      display: none;
+    }
+
+    .retry-btn {
+      background: #ffffff;
+      border: 1px solid var(--error-border);
+      border-radius: 4px;
+      color: var(--error-ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .retry-btn:hover {
+      background-color: #fff5f5;
+    }
+
+    @media (max-width: 420px) {
+      .header-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .main-content {
+        padding: 24px 14px 32px;
+      }
+
+      .verify-row {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+
+      .checkbox-trigger {
+        gap: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .continue-panel {
+        animation: none;
+      }
+
+      .checkbox-spinner {
+        animation-duration: 1.5s;
+      }
+
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" aria-label="Verinovo">
+        <!-- Ícone minimalista de robô próprio -->
+        <svg
+          class="brand-icon"
+          viewBox="0 0 28 28"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M14 4.5V7.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+          <circle cx="14" cy="3.5" r="1.5" fill="#2563eb" />
+          <rect x="4.5" y="7.5" width="19" height="14.5" rx="4.5" stroke="#2563eb" stroke-width="2" fill="#ffffff" />
+          <circle cx="10.5" cy="14.2" r="1.6" fill="#2563eb" />
+          <circle cx="17.5" cy="14.2" r="1.6" fill="#2563eb" />
+          <path d="M11 18.2H17" stroke="#9ca3af" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Verinovo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="verify-wrapper">
+      <section class="verify-card" aria-label="Verificação de segurança">
+        <div class="verify-row">
+          <button
+            type="button"
+            class="checkbox-trigger"
+            id="checkboxTrigger"
+            role="checkbox"
+            aria-checked="false"
+            aria-describedby="statusNote"
+          >
+            <span class="checkbox-box" id="checkboxBox" data-state="idle" aria-hidden="true">
+              <span class="checkbox-spinner" id="checkboxSpinner" hidden></span>
+              <svg
+                class="checkbox-check"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            <span class="checkbox-label">Não sou um robô</span>
+          </button>
+
+          <div class="security-mark" aria-hidden="true">
+            <!-- Ícone de segurança independente -->
+            <svg
+              class="security-icon"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 4L26 8.2V15.4C26 21.6 21.7 26.8 16 28.4C10.3 26.8 6 21.6 6 15.4V8.2L16 4Z"
+                fill="#eff6ff"
+                stroke="#2563eb"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12.2 16.2L14.8 18.8L20 13.4"
+                stroke="#2563eb"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="security-caption">Turnstile</span>
+          </div>
+        </div>
+
+        <div class="turnstile-drawer" id="turnstileDrawer">
+          <div id="turnstile-container" class="turnstile-slot"></div>
+        </div>
+      </section>
+
+      <div class="status-region" role="status" aria-live="polite">
+        <p class="status-note" id="statusNote">
+          Marque a caixa acima para confirmar que é humano.
+        </p>
+      </div>
+
+      <div class="error-box" id="errorBox" role="alert" hidden>
+        <p id="errorText"></p>
+        <button type="button" class="retry-btn" id="retryBtn">Tentar novamente</button>
+      </div>
+
+      <div class="continue-panel" id="continuePanel" hidden>
+        <p class="destination-info">
+          Verificação concluída. Destino:
+          <span class="destination-url" id="destinationLabel"></span>
+        </p>
+        <button type="button" class="continue-btn" id="continueBtn">
+          Continuar
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * Configuração da verificação Cloudflare Turnstile.
+       * - siteKey: Substitua pela sua Site Key oficial do painel Cloudflare Turnstile em produção.
+       *   A chave '1x00000000000000000000AA' é a chave pública oficial de testes da Cloudflare (sempre passa).
+       * - verifyEndpoint: Opcional. Defina '/api/verify' se publicar com validação server-side (api/verify.js).
+       * - redirectUrl: Destino para onde o utilizador é levado após a confirmação.
+       * - autoRedirectDelayMs: Atraso curto (ms) para mostrar o visto de confirmação antes de redirecionar.
+       */
+      var CONFIG = {
+        siteKey: '1x00000000000000000000AA',
+        verifyEndpoint: null,
+        redirectUrl: 'https://www.spotify.com/ao-pt/free/',
+        autoRedirectDelayMs: 700,
+        language: 'pt'
+      };
+
+      var checkboxTrigger = document.getElementById('checkboxTrigger');
+      var checkboxBox = document.getElementById('checkboxBox');
+      var checkboxSpinner = document.getElementById('checkboxSpinner');
+      var turnstileDrawer = document.getElementById('turnstileDrawer');
+      var turnstileContainer = document.getElementById('turnstile-container');
+      var statusNote = document.getElementById('statusNote');
+      var errorBox = document.getElementById('errorBox');
+      var errorText = document.getElementById('errorText');
+      var retryBtn = document.getElementById('retryBtn');
+      var continuePanel = document.getElementById('continuePanel');
+      var destinationLabel = document.getElementById('destinationLabel');
+      var continueBtn = document.getElementById('continueBtn');
+
+      var widgetId = null;
+      var widgetReady = false;
+      var hasExecuted = false;
+      var pendingExecute = false;
+      var verifiedToken = null;
+      var isVerifying = false;
+      var isSubmitting = false;
+      var scriptLoadTimer = null;
+      var redirectTimer = null;
+
+      destinationLabel.textContent = CONFIG.redirectUrl;
+
+      function setCheckboxState(state) {
+        checkboxBox.dataset.state = state;
+        checkboxSpinner.hidden = state !== 'verifying';
+        checkboxTrigger.setAttribute('aria-checked', state === 'verified' ? 'true' : 'false');
+        checkboxTrigger.setAttribute(
+          'aria-disabled',
+          state === 'verified' || state === 'verifying' ? 'true' : 'false'
+        );
+      }
+
+      function clearRedirectTimer() {
+        if (redirectTimer) {
+          clearTimeout(redirectTimer);
+          redirectTimer = null;
+        }
+      }
+
+      function showError(message, showRetry) {
+        clearRedirectTimer();
+        isVerifying = false;
+        isSubmitting = false;
+        pendingExecute = false;
+        verifiedToken = null;
+        setCheckboxState('error');
+        turnstileDrawer.classList.remove('is-open');
+        continuePanel.hidden = true;
+        statusNote.textContent = 'Não foi possível concluir a verificação.';
+        errorText.textContent = message;
+        errorBox.hidden = false;
+        retryBtn.hidden = !showRetry;
+      }
+
+      function hideError() {
+        errorBox.hidden = true;
+        errorText.textContent = '';
+      }
+
+      function navigateToDestination() {
+        clearRedirectTimer();
+        if (CONFIG.redirectUrl) {
+          window.location.assign(CONFIG.redirectUrl);
+        }
+      }
+
+      function completeAndRedirect(token) {
+        verifiedToken = token;
+        isVerifying = false;
+        isSubmitting = false;
+        pendingExecute = false;
+        hideError();
+        setCheckboxState('verified');
+        turnstileDrawer.classList.remove('is-open');
+        statusNote.textContent = 'Verificação concluída. A redirecionar...';
+        continuePanel.hidden = false;
+
+        if (CONFIG.autoRedirectDelayMs >= 0) {
+          clearRedirectTimer();
+          redirectTimer = setTimeout(navigateToDestination, CONFIG.autoRedirectDelayMs);
+        }
+      }
+
+      async function markVerified(token) {
+        if (!CONFIG.verifyEndpoint) {
+          completeAndRedirect(token);
+          return;
+        }
+
+        statusNote.textContent = 'A validar verificação...';
+        try {
+          var response = await fetch(CONFIG.verifyEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token })
+          });
+
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+
+          var data = await response.json();
+          if (data && data.success) {
+            completeAndRedirect(token);
+          } else {
+            showError('A validação falhou no servidor. Tente verificar novamente.', true);
+          }
+        } catch (err) {
+          showError('Erro ao comunicar com o servidor de validação. Tente novamente.', true);
+        }
+      }
+
+      function getWidgetSize() {
+        return window.innerWidth < 360 ? 'compact' : 'flexible';
+      }
+
+      function renderTurnstile() {
+        if (!window.turnstile || typeof window.turnstile.render !== 'function') {
+          showError('O módulo oficial de verificação não está disponível.', true);
+          return;
+        }
+
+        if (widgetId !== null) {
+          widgetReady = true;
+          return;
+        }
+
+        widgetId = window.turnstile.render(turnstileContainer, {
+          sitekey: CONFIG.siteKey,
+          theme: 'light',
+          size: getWidgetSize(),
+          language: CONFIG.language,
+          execution: 'execute',
+          appearance: 'interaction-only',
+          callback: function (token) {
+            markVerified(token);
+          },
+          'before-interactive-callback': function () {
+            turnstileDrawer.classList.add('is-open');
+            statusNote.textContent = 'Conclua o desafio de segurança apresentado na caixa.';
+          },
+          'after-interactive-callback': function () {
+            turnstileDrawer.classList.remove('is-open');
+          },
+          'expired-callback': function () {
+            clearRedirectTimer();
+            verifiedToken = null;
+            isVerifying = false;
+            continuePanel.hidden = true;
+            setCheckboxState('idle');
+            statusNote.textContent = 'A verificação expirou. Marque novamente para continuar.';
+          },
+          'timeout-callback': function () {
+            showError('O tempo limite da verificação foi excedido. Tente novamente.', true);
+          },
+          'error-callback': function (errorCode) {
+            showError(
+              'Erro na verificação (código ' + (errorCode || 'desconhecido') + '). Tente novamente.',
+              true
+            );
+            return true;
+          },
+          'unsupported-callback': function () {
+            showError(
+              'O navegador atual não suporta este sistema de verificação. Atualize-o para continuar.',
+              false
+            );
+          }
+        });
+
+        widgetReady = true;
+
+        if (pendingExecute) {
+          pendingExecute = false;
+          runTurnstileChallenge();
+        }
+      }
+
+      function runTurnstileChallenge() {
+        if (!widgetReady || widgetId === null || !window.turnstile) {
+          pendingExecute = true;
+          return;
+        }
+
+        try {
+          if (hasExecuted) {
+            window.turnstile.reset(widgetId);
+          }
+          hasExecuted = true;
+          window.turnstile.execute(widgetId);
+        } catch (err) {
+          showError('Não foi possível iniciar a verificação. Tente novamente.', true);
+        }
+      }
+
+      function loadTurnstileScript() {
+        if (window.location.protocol === 'file:') {
+          showError(
+            'Para executar a verificação real da Cloudflare Turnstile, abra esta página através de um servidor HTTP/HTTPS (ex.: localhost ou domínio publicado).',
+            false
+          );
+          return;
+        }
+
+        if (window.turnstile && typeof window.turnstile.render === 'function') {
+          renderTurnstile();
+          return;
+        }
+
+        var existingScript = document.getElementById('cf-turnstile-script');
+        if (existingScript) {
+          existingScript.remove();
+        }
+
+        if (scriptLoadTimer) {
+          clearTimeout(scriptLoadTimer);
+        }
+
+        scriptLoadTimer = setTimeout(function () {
+          if (!window.turnstile) {
+            showError(
+              'O carregamento do sistema de verificação demorou demasiado tempo. Verifique a sua ligação.',
+              true
+            );
+          }
+        }, 12000);
+
+        var script = document.createElement('script');
+        script.id = 'cf-turnstile-script';
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+
+        script.onload = function () {
+          clearTimeout(scriptLoadTimer);
+          if (window.turnstile && typeof window.turnstile.ready === 'function') {
+            window.turnstile.ready(renderTurnstile);
+          } else {
+            renderTurnstile();
+          }
+        };
+
+        script.onerror = function () {
+          clearTimeout(scriptLoadTimer);
+          showError(
+            'Não foi possível carregar o módulo oficial de verificação. Verifique a ligação à internet.',
+            true
+          );
+        };
+
+        document.head.appendChild(script);
+      }
+
+      checkboxTrigger.addEventListener('click', function () {
+        if (verifiedToken || isVerifying) return;
+        if (window.location.protocol === 'file:') {
+          showError(
+            'Para executar a verificação real da Cloudflare Turnstile, abra esta página através de um servidor HTTP/HTTPS (ex.: localhost ou domínio publicado).',
+            false
+          );
+          return;
+        }
+
+        hideError();
+        isVerifying = true;
+        setCheckboxState('verifying');
+        statusNote.textContent = 'A verificar...';
+
+        if (!window.turnstile) {
+          pendingExecute = true;
+          loadTurnstileScript();
+          return;
+        }
+
+        runTurnstileChallenge();
+      });
+
+      retryBtn.addEventListener('click', function () {
+        clearRedirectTimer();
+        hideError();
+        verifiedToken = null;
+        isVerifying = false;
+        setCheckboxState('idle');
+        statusNote.textContent = 'Marque a caixa acima para confirmar que é humano.';
+
+        if (widgetId !== null && window.turnstile) {
+          hasExecuted = false;
+          window.turnstile.reset(widgetId);
+        } else {
+          loadTurnstileScript();
+        }
+      });
+
+      continueBtn.addEventListener('click', function () {
+        if (!verifiedToken || isSubmitting) return;
+        navigateToDestination();
+      });
+
+      loadTurnstileScript();
+    })();
+  </script>
+</body>
+</html>
