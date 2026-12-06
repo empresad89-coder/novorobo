@@ -255,16 +255,27 @@
       line-height: 1.1;
     }
 
-    /* Slot para desafio interativo oficial Turnstile (aparece se necessário) */
+    /* Slot para desafio interativo oficial Turnstile (mantém dimensões reais sem display:none) */
     .turnstile-drawer {
-      display: none;
-      border-top: 1px solid var(--border-hairline);
-      padding: 12px 14px;
-      background-color: #fafafa;
+      position: absolute;
+      left: -9999px;
+      width: 300px;
+      height: 65px;
+      visibility: hidden;
+      pointer-events: none;
+      overflow: hidden;
     }
 
     .turnstile-drawer.is-open {
-      display: block;
+      position: static;
+      left: auto;
+      width: 100%;
+      height: auto;
+      visibility: visible;
+      pointer-events: auto;
+      border-top: 1px solid var(--border-hairline);
+      padding: 12px 14px;
+      background-color: #fafafa;
     }
 
     .turnstile-slot {
@@ -510,6 +521,15 @@
         <p class="status-note" id="statusNote">
           Marque a caixa acima para confirmar que é humano.
         </p>
+        <p class="destination-info" style="margin-top: 6px;">
+          Destino:
+          <a
+            class="destination-url"
+            id="destinationLink"
+            href="https://www.spotify.com/ao-pt/free/"
+            rel="noopener"
+          >https://www.spotify.com/ao-pt/free/</a>
+        </p>
       </div>
 
       <div class="error-box" id="errorBox" role="alert" hidden>
@@ -519,7 +539,7 @@
 
       <div class="continue-panel" id="continuePanel" hidden>
         <p class="destination-info">
-          Verificação concluída. Destino:
+          Verificação concluída. A redirecionar para
           <span class="destination-url" id="destinationLabel"></span>
         </p>
         <button type="button" class="continue-btn" id="continueBtn">
@@ -535,17 +555,17 @@
 
       /**
        * Configuração da verificação Cloudflare Turnstile.
-       * - siteKey: Substitua pela sua Site Key oficial do painel Cloudflare Turnstile em produção.
-       *   A chave '1x00000000000000000000AA' é a chave pública oficial de testes da Cloudflare (sempre passa).
-       * - verifyEndpoint: Opcional. Defina '/api/verify' se publicar com validação server-side (api/verify.js).
-       * - redirectUrl: Destino para onde o utilizador é levado após a confirmação.
-       * - autoRedirectDelayMs: Atraso curto (ms) para mostrar o visto de confirmação antes de redirecionar.
+       * - siteKey: Substitua pela sua Site Key (Invisible ou Managed) do painel Cloudflare Turnstile em produção.
+       *   A chave '1x00000000000000000000BB' é a chave pública oficial de testes Invisible da Cloudflare (sempre passa).
+       * - verifyEndpoint: Opcional. Defina '/api/verify' se publicar com validação server-side.
+       * - redirectUrl: Destino para onde o utilizador é levado automaticamente após a confirmação.
+       * - autoRedirectDelayMs: Atraso curto (ms) antes do redirecionamento automático.
        */
       var CONFIG = {
-        siteKey: '1x00000000000000000000AA',
+        siteKey: '1x00000000000000000000BB',
         verifyEndpoint: null,
         redirectUrl: 'https://www.spotify.com/ao-pt/free/',
-        autoRedirectDelayMs: 700,
+        autoRedirectDelayMs: 120,
         language: 'pt'
       };
 
@@ -559,6 +579,7 @@
       var errorText = document.getElementById('errorText');
       var retryBtn = document.getElementById('retryBtn');
       var continuePanel = document.getElementById('continuePanel');
+      var destinationLink = document.getElementById('destinationLink');
       var destinationLabel = document.getElementById('destinationLabel');
       var continueBtn = document.getElementById('continueBtn');
 
@@ -570,8 +591,11 @@
       var isVerifying = false;
       var isSubmitting = false;
       var scriptLoadTimer = null;
+      var verifyTimeoutTimer = null;
       var redirectTimer = null;
 
+      destinationLink.href = CONFIG.redirectUrl;
+      destinationLink.textContent = CONFIG.redirectUrl;
       destinationLabel.textContent = CONFIG.redirectUrl;
 
       function setCheckboxState(state) {
@@ -584,7 +608,11 @@
         );
       }
 
-      function clearRedirectTimer() {
+      function clearVerifyTimers() {
+        if (verifyTimeoutTimer) {
+          clearTimeout(verifyTimeoutTimer);
+          verifyTimeoutTimer = null;
+        }
         if (redirectTimer) {
           clearTimeout(redirectTimer);
           redirectTimer = null;
@@ -592,7 +620,7 @@
       }
 
       function showError(message, showRetry) {
-        clearRedirectTimer();
+        clearVerifyTimers();
         isVerifying = false;
         isSubmitting = false;
         pendingExecute = false;
@@ -612,13 +640,14 @@
       }
 
       function navigateToDestination() {
-        clearRedirectTimer();
+        clearVerifyTimers();
         if (CONFIG.redirectUrl) {
           window.location.assign(CONFIG.redirectUrl);
         }
       }
 
       function completeAndRedirect(token) {
+        clearVerifyTimers();
         verifiedToken = token;
         isVerifying = false;
         isSubmitting = false;
@@ -630,12 +659,12 @@
         continuePanel.hidden = false;
 
         if (CONFIG.autoRedirectDelayMs >= 0) {
-          clearRedirectTimer();
           redirectTimer = setTimeout(navigateToDestination, CONFIG.autoRedirectDelayMs);
         }
       }
 
       async function markVerified(token) {
+        clearVerifyTimers();
         if (!CONFIG.verifyEndpoint) {
           completeAndRedirect(token);
           return;
@@ -690,6 +719,7 @@
             markVerified(token);
           },
           'before-interactive-callback': function () {
+            clearVerifyTimers();
             turnstileDrawer.classList.add('is-open');
             statusNote.textContent = 'Conclua o desafio de segurança apresentado na caixa.';
           },
@@ -697,7 +727,7 @@
             turnstileDrawer.classList.remove('is-open');
           },
           'expired-callback': function () {
-            clearRedirectTimer();
+            clearVerifyTimers();
             verifiedToken = null;
             isVerifying = false;
             continuePanel.hidden = true;
@@ -741,6 +771,15 @@
             window.turnstile.reset(widgetId);
           }
           hasExecuted = true;
+          clearVerifyTimers();
+          verifyTimeoutTimer = setTimeout(function () {
+            if (isVerifying && !verifiedToken) {
+              showError(
+                'A verificação demorou demasiado tempo a responder. Tente novamente ou verifique bloqueadores de conteúdo.',
+                true
+              );
+            }
+          }, 8000);
           window.turnstile.execute(widgetId);
         } catch (err) {
           showError('Não foi possível iniciar a verificação. Tente novamente.', true);
@@ -830,7 +869,7 @@
       });
 
       retryBtn.addEventListener('click', function () {
-        clearRedirectTimer();
+        clearVerifyTimers();
         hideError();
         verifiedToken = null;
         isVerifying = false;
