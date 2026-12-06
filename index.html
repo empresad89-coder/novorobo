@@ -5,46 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Verificação de segurança</title>
-  <meta name="description" content="Confirme que é uma pessoa para continuar." />
+  <title>Verinovo — Verificação de segurança</title>
+  <meta name="description" content="Confirme que não é um robô para continuar." />
   <link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Cpath d='M16 7l7 3.2v5.3c0 4.6-3 8.6-7 9.9-4-1.3-7-5.3-7-9.9v-5.3L16 7z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 16.2l2 2 4.2-4.2' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Crect x='7' y='10' width='18' height='13' rx='4' fill='%23ffffff'/%3E%3Ccircle cx='12.5' cy='16.5' r='1.6' fill='%232563eb'/%3E%3Ccircle cx='19.5' cy='16.5' r='1.6' fill='%232563eb'/%3E%3Cpath d='M16 6.5V10' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
   />
   <style>
     :root {
-      --bg-page: #f8fafc;
+      --bg-page: #ffffff;
       --bg-card: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --border-card: #e2e8f0;
-      --border-subtle: #cbd5e1;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #0f172a;
-      --accent-hover: #1e293b;
-      --brand-tint: #eff6ff;
-      --brand-ink: #1d4ed8;
-      --success-bg: #ecfdf5;
-      --success-border: #a7f3d0;
-      --success-ink: #065f46;
-      --success-icon: #059669;
+      --border-hairline: #e5e7eb;
+      --border-card: #d3d6da;
+      --border-checkbox: #8a8d91;
+      --text-primary: #1c1e21;
+      --text-secondary: #65676b;
+      --text-muted: #6b7280;
+      --blue-brand: #2563eb;
+      --blue-brand-hover: #1d4ed8;
+      --blue-tint: #eff6ff;
+      --error-ink: #b91c1c;
       --error-bg: #fef2f2;
       --error-border: #fecaca;
-      --error-ink: #991b1b;
-      --error-icon: #dc2626;
-      --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
-      --warning-ink: #92400e;
-      --focus-ring: rgba(37, 99, 235, 0.35);
-      --shadow-card:
-        0 1px 2px rgba(15, 23, 42, 0.04),
-        0 12px 32px -8px rgba(15, 23, 42, 0.08);
-      --radius-card: 16px;
-      --radius-md: 10px;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --focus-ring: rgba(37, 99, 235, 0.3);
     }
 
     *,
@@ -62,170 +47,161 @@
     body {
       min-height: 100vh;
       min-height: 100dvh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: var(--text-primary);
       background-color: var(--bg-page);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(226, 232, 240, 0.55) 0%, transparent 60%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.4;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-        max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    .page-shell {
+    /* Cabeçalho superior esquerdo + linha horizontal cinza-clara */
+    .site-header {
       width: 100%;
-      max-width: 440px;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-page);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+        14px max(20px, env(safe-area-inset-left));
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 16px;
     }
 
-    .card {
-      width: 100%;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-card);
-      padding: 32px 28px 28px;
-      animation: card-enter 0.45s var(--ease-out) both;
-    }
-
-    @keyframes card-enter {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .card-header {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .badge-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background-color: var(--brand-tint);
-      color: var(--brand-ink);
+    .brand {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      user-select: none;
+    }
+
+    .brand-icon {
+      width: 24px;
+      height: 24px;
       flex-shrink: 0;
+      display: block;
     }
 
-    .badge-icon svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .badge-icon[data-state="verified"] {
-      background-color: var(--success-bg);
-      color: var(--success-icon);
-      transform: scale(1.03);
-    }
-
-    .badge-icon[data-state="error"],
-    .badge-icon[data-state="expired"] {
-      background-color: var(--error-bg);
-      color: var(--error-icon);
-    }
-
-    .title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    h1 {
-      font-size: clamp(1.25rem, 2.5vw, 1.4rem);
+    .brand-name {
+      font-size: 1.125rem;
       font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.3;
       color: var(--text-primary);
     }
 
-    .subtitle {
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
+    /* Área principal */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px max(16px, env(safe-area-inset-right))
+        max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     }
 
-    /* Status indicator */
-    .status-banner {
+    .verify-wrapper {
+      width: 100%;
+      max-width: 396px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Cartão branco com borda fina cinza */
+    .verify-card {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+
+    .verify-row {
+      width: 100%;
+      min-height: 76px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-card);
-      background-color: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-bottom: 18px;
-      transition:
-        background-color 0.25s ease,
-        border-color 0.25s ease,
-        color 0.25s ease;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .status-banner[data-state="verified"] {
-      background-color: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-ink);
+    .checkbox-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
+      margin: -6px -4px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-family: inherit;
+      text-align: left;
+      min-height: 44px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: 4px;
     }
 
-    .status-banner[data-state="error"] {
-      background-color: var(--error-bg);
-      border-color: var(--error-border);
-      color: var(--error-ink);
+    .checkbox-trigger:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--focus-ring);
     }
 
-    .status-banner[data-state="expired"] {
-      background-color: var(--warning-bg);
-      border-color: var(--warning-border);
-      color: var(--warning-ink);
+    .checkbox-trigger[aria-disabled="true"] {
+      cursor: default;
     }
 
-    .status-indicator {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
+    .checkbox-box {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--border-checkbox);
+      border-radius: 2px;
+      background-color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(71, 85, 105, 0.22);
-      border-top-color: var(--text-secondary);
+    .checkbox-trigger:hover .checkbox-box {
+      border-color: #4b5563;
+    }
+
+    .checkbox-box[data-state="verifying"] {
+      border-color: transparent;
+      background-color: transparent;
+    }
+
+    .checkbox-box[data-state="verified"] {
+      border-color: var(--blue-brand);
+      background-color: var(--blue-brand);
+    }
+
+    .checkbox-box[data-state="error"] {
+      border-color: var(--error-ink);
+    }
+
+    .checkbox-spinner {
+      width: 22px;
+      height: 22px;
+      border: 2.5px solid #dbeafe;
+      border-top-color: var(--blue-brand);
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--brand-ink);
     }
 
     @keyframes spin {
@@ -234,80 +210,100 @@
       }
     }
 
-    /* Turnstile widget container */
-    .verification-area {
-      position: relative;
-      width: 100%;
-      min-height: 70px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-md);
-      background-color: transparent;
-      transition: opacity 0.25s ease;
-    }
-
-    .widget-slot {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 65px;
-    }
-
-    .widget-skeleton {
-      width: 100%;
-      height: 65px;
-      border-radius: 8px;
-      border: 1px solid var(--border-card);
-      background: linear-gradient(
-        90deg,
-        #f8fafc 0%,
-        #f1f5f9 50%,
-        #f8fafc 100%
-      );
-      background-size: 200% 100%;
-      animation: shimmer 1.4s ease-in-out infinite;
-    }
-
-    .widget-skeleton[hidden] {
+    .checkbox-check {
+      width: 16px;
+      height: 16px;
+      color: #ffffff;
       display: none;
     }
 
-    @keyframes shimmer {
-      0% {
-        background-position: 200% 0;
-      }
-      100% {
-        background-position: -200% 0;
-      }
+    .checkbox-box[data-state="verified"] .checkbox-check {
+      display: block;
     }
 
-    /* Error / retry panel */
-    .feedback-panel {
-      width: 100%;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background-color: var(--error-bg);
-      border: 1px solid var(--error-border);
-      color: var(--error-ink);
-      font-size: 0.875rem;
+    .checkbox-label {
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    /* Ícone de segurança independente à direita + identificação abaixo */
+    .security-mark {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      animation: fade-in 0.25s var(--ease-out) both;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: 58px;
+      user-select: none;
     }
 
-    .feedback-panel[hidden] {
+    .security-icon {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    .security-caption {
+      margin-top: 4px;
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    /* Slot para desafio interativo oficial Turnstile (aparece se necessário) */
+    .turnstile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      padding: 12px 14px;
+      background-color: #fafafa;
+    }
+
+    .turnstile-drawer.is-open {
+      display: block;
+    }
+
+    .turnstile-slot {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Zona de continuação e estado pós-validação */
+    .status-region {
+      min-height: 20px;
+    }
+
+    .status-note {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .continue-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      background-color: #ffffff;
+      animation: fade-in 0.2s ease-out both;
+    }
+
+    .continue-panel[hidden] {
       display: none;
     }
 
     @keyframes fade-in {
       from {
         opacity: 0;
-        transform: translateY(4px);
+        transform: translateY(3px);
       }
       to {
         opacity: 1;
@@ -315,131 +311,108 @@
       }
     }
 
-    /* Actions */
-    .actions {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .destination-info {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      word-break: break-word;
     }
 
-    .btn {
+    .destination-url {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .continue-btn {
       width: 100%;
-      min-height: 48px;
-      padding: 12px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 4px;
+      background-color: var(--blue-brand);
+      color: #ffffff;
       font-family: inherit;
       font-size: 0.9375rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      text-decoration: none;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.15s ease,
-        box-shadow 0.2s ease;
+      transition: background-color 0.15s ease;
     }
 
-    .btn:focus-visible {
+    .continue-btn:hover {
+      background-color: var(--blue-brand-hover);
+    }
+
+    .continue-btn:focus-visible {
       outline: none;
       box-shadow: 0 0 0 3px var(--focus-ring);
     }
 
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-primary:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    .btn-primary:disabled {
-      background-color: var(--bg-subtle);
-      color: var(--text-muted);
-      border-color: var(--border-card);
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background-color: #ffffff;
-      color: var(--text-primary);
-      border-color: var(--border-subtle);
-      min-height: 44px;
-      font-size: 0.875rem;
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--bg-subtle);
-    }
-
-    .btn-icon {
-      width: 16px;
-      height: 16px;
-      transition: transform 0.2s var(--ease-out);
-    }
-
-    .btn-primary:hover:not(:disabled) .btn-icon {
-      transform: translateX(2px);
-    }
-
-    .redirect-note {
-      text-align: center;
+    .error-box {
+      padding: 12px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--error-border);
+      background-color: var(--error-bg);
+      color: var(--error-ink);
       font-size: 0.8125rem;
-      color: var(--text-muted);
-      min-height: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
 
-    .redirect-note[hidden] {
+    .error-box[hidden] {
       display: none;
     }
 
-    .page-footer {
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      padding: 0 12px;
+    .retry-btn {
+      background: #ffffff;
+      border: 1px solid var(--error-border);
+      border-radius: 4px;
+      color: var(--error-ink);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .retry-btn:hover {
+      background-color: #fff5f5;
     }
 
     @media (max-width: 420px) {
-      body {
-        padding-left: 12px;
-        padding-right: 12px;
+      .header-inner {
+        padding-left: 16px;
+        padding-right: 16px;
       }
 
-      .card {
-        padding: 24px 16px 22px;
-        border-radius: 14px;
+      .main-content {
+        padding: 24px 14px 32px;
       }
 
-      .card-header {
-        margin-bottom: 20px;
+      .verify-row {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+
+      .checkbox-trigger {
+        gap: 12px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .card,
-      .feedback-panel {
+      .continue-panel {
         animation: none;
       }
 
-      .spinner {
+      .checkbox-spinner {
         animation-duration: 1.5s;
-      }
-
-      .widget-skeleton {
-        animation: none;
       }
 
       * {
@@ -449,62 +422,111 @@
   </style>
 </head>
 <body>
-  <main class="page-shell">
-    <section class="card" aria-labelledby="page-title">
-      <header class="card-header">
-        <div class="badge-icon" id="badgeIcon" data-state="loading" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <path d="m9.5 12 1.8 1.8 3.7-3.8" />
-          </svg>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" aria-label="Verinovo">
+        <!-- Ícone minimalista de robô próprio -->
+        <svg
+          class="brand-icon"
+          viewBox="0 0 28 28"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d="M14 4.5V7.5" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+          <circle cx="14" cy="3.5" r="1.5" fill="#2563eb" />
+          <rect x="4.5" y="7.5" width="19" height="14.5" rx="4.5" stroke="#2563eb" stroke-width="2" fill="#ffffff" />
+          <circle cx="10.5" cy="14.2" r="1.6" fill="#2563eb" />
+          <circle cx="17.5" cy="14.2" r="1.6" fill="#2563eb" />
+          <path d="M11 18.2H17" stroke="#9ca3af" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Verinovo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="verify-wrapper">
+      <section class="verify-card" aria-label="Verificação de segurança">
+        <div class="verify-row">
+          <button
+            type="button"
+            class="checkbox-trigger"
+            id="checkboxTrigger"
+            role="checkbox"
+            aria-checked="false"
+            aria-describedby="statusNote"
+          >
+            <span class="checkbox-box" id="checkboxBox" data-state="idle" aria-hidden="true">
+              <span class="checkbox-spinner" id="checkboxSpinner" hidden></span>
+              <svg
+                class="checkbox-check"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            <span class="checkbox-label">Não sou um robô</span>
+          </button>
+
+          <div class="security-mark" aria-hidden="true">
+            <!-- Ícone de segurança independente -->
+            <svg
+              class="security-icon"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M16 4L26 8.2V15.4C26 21.6 21.7 26.8 16 28.4C10.3 26.8 6 21.6 6 15.4V8.2L16 4Z"
+                fill="#eff6ff"
+                stroke="#2563eb"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12.2 16.2L14.8 18.8L20 13.4"
+                stroke="#2563eb"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="security-caption">Turnstile</span>
+          </div>
         </div>
 
-        <div class="title-group">
-          <h1 id="page-title">Verificação de segurança</h1>
-          <p class="subtitle">Confirme que é uma pessoa para continuar.</p>
+        <div class="turnstile-drawer" id="turnstileDrawer">
+          <div id="turnstile-container" class="turnstile-slot"></div>
         </div>
-      </header>
+      </section>
 
-      <div
-        class="status-banner"
-        id="statusBanner"
-        data-state="loading"
-        role="status"
-        aria-live="polite"
-      >
-        <span class="status-indicator" id="statusIndicator" aria-hidden="true">
-          <span class="spinner"></span>
-        </span>
-        <span id="statusText">A carregar verificação...</span>
+      <div class="status-region" role="status" aria-live="polite">
+        <p class="status-note" id="statusNote">
+          Marque a caixa acima para confirmar que é humano.
+        </p>
       </div>
 
-      <div class="verification-area">
-        <div class="widget-skeleton" id="widgetSkeleton" aria-hidden="true"></div>
-        <div id="turnstile-container" class="widget-slot"></div>
+      <div class="error-box" id="errorBox" role="alert" hidden>
+        <p id="errorText"></p>
+        <button type="button" class="retry-btn" id="retryBtn">Tentar novamente</button>
       </div>
 
-      <div class="feedback-panel" id="errorPanel" role="alert" hidden>
-        <p id="errorMessage"></p>
-        <button type="button" class="btn btn-secondary" id="retryBtn">
-          Tentar novamente
+      <div class="continue-panel" id="continuePanel" hidden>
+        <p class="destination-info">
+          Verificação concluída. Destino:
+          <span class="destination-url" id="destinationLabel"></span>
+        </p>
+        <button type="button" class="continue-btn" id="continueBtn">
+          Continuar
         </button>
       </div>
-
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="continueBtn" disabled>
-          <span>Continuar</span>
-          <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 10h12" />
-            <path d="m11 5 5 5-5 5" />
-          </svg>
-        </button>
-        <p class="redirect-note" id="redirectNote" hidden></p>
-      </div>
-    </section>
-
-    <footer class="page-footer">
-      Proteção automática contra acessos automatizados.
-    </footer>
+    </div>
   </main>
 
   <script>
@@ -516,171 +538,91 @@
        * - siteKey: Substitua pela sua Site Key oficial do painel Cloudflare Turnstile em produção.
        *   A chave '1x00000000000000000000AA' é a chave pública oficial de testes da Cloudflare (sempre passa).
        * - verifyEndpoint: Opcional. Defina '/api/verify' se publicar com validação server-side (api/verify.js).
-       * - redirectUrl: Destino após verificação concluída.
-       * - autoRedirectDelayMs: Atraso em milissegundos para redirecionamento automático após sucesso (0 desativa).
+       * - redirectUrl: Destino claramente identificado para onde o utilizador prossegue ao clicar em "Continuar".
        */
       var CONFIG = {
         siteKey: '1x00000000000000000000AA',
         verifyEndpoint: null,
         redirectUrl: 'https://cam2vsl.vercel.app/',
-        autoRedirectDelayMs: 2000,
         language: 'pt'
       };
 
-      var badgeIcon = document.getElementById('badgeIcon');
-      var statusBanner = document.getElementById('statusBanner');
-      var statusIndicator = document.getElementById('statusIndicator');
-      var statusText = document.getElementById('statusText');
-      var widgetSkeleton = document.getElementById('widgetSkeleton');
+      var checkboxTrigger = document.getElementById('checkboxTrigger');
+      var checkboxBox = document.getElementById('checkboxBox');
+      var checkboxSpinner = document.getElementById('checkboxSpinner');
+      var turnstileDrawer = document.getElementById('turnstileDrawer');
       var turnstileContainer = document.getElementById('turnstile-container');
-      var errorPanel = document.getElementById('errorPanel');
-      var errorMessage = document.getElementById('errorMessage');
+      var statusNote = document.getElementById('statusNote');
+      var errorBox = document.getElementById('errorBox');
+      var errorText = document.getElementById('errorText');
       var retryBtn = document.getElementById('retryBtn');
+      var continuePanel = document.getElementById('continuePanel');
+      var destinationLabel = document.getElementById('destinationLabel');
       var continueBtn = document.getElementById('continueBtn');
-      var redirectNote = document.getElementById('redirectNote');
 
       var widgetId = null;
-      var redirectTimer = null;
-      var countdownInterval = null;
+      var widgetReady = false;
+      var hasExecuted = false;
+      var pendingExecute = false;
+      var verifiedToken = null;
+      var isVerifying = false;
+      var isSubmitting = false;
       var scriptLoadTimer = null;
 
-      var ICONS = {
-        spinner: '<span class="spinner"></span>',
-        dot: '<span class="status-dot"></span>',
-        check:
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.2 2.2 4.8-5.2"/></svg>',
-        error:
-          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>'
-      };
+      destinationLabel.textContent = CONFIG.redirectUrl;
 
-      function clearTimers() {
-        if (redirectTimer) {
-          clearTimeout(redirectTimer);
-          redirectTimer = null;
-        }
-        if (countdownInterval) {
-          clearInterval(countdownInterval);
-          countdownInterval = null;
-        }
-      }
-
-      function setStatus(state, message, iconType) {
-        badgeIcon.dataset.state = state;
-        statusBanner.dataset.state = state;
-        statusText.textContent = message;
-        statusIndicator.innerHTML = ICONS[iconType] || ICONS.dot;
+      function setCheckboxState(state) {
+        checkboxBox.dataset.state = state;
+        checkboxSpinner.hidden = state !== 'verifying';
+        checkboxTrigger.setAttribute('aria-checked', state === 'verified' ? 'true' : 'false');
+        checkboxTrigger.setAttribute(
+          'aria-disabled',
+          state === 'verified' || state === 'verifying' ? 'true' : 'false'
+        );
       }
 
       function showError(message, showRetry) {
-        clearTimers();
-        continueBtn.disabled = true;
-        redirectNote.hidden = true;
-        errorMessage.textContent = message;
-        errorPanel.hidden = false;
+        isVerifying = false;
+        isSubmitting = false;
+        pendingExecute = false;
+        verifiedToken = null;
+        setCheckboxState('error');
+        turnstileDrawer.classList.remove('is-open');
+        continuePanel.hidden = true;
+        statusNote.textContent = 'Não foi possível concluir a verificação.';
+        errorText.textContent = message;
+        errorBox.hidden = false;
         retryBtn.hidden = !showRetry;
-        setStatus('error', 'Não foi possível concluir a verificação.', 'error');
       }
 
       function hideError() {
-        errorPanel.hidden = true;
-        errorMessage.textContent = '';
+        errorBox.hidden = true;
+        errorText.textContent = '';
       }
 
-      function proceedToDestination() {
-        clearTimers();
-        if (CONFIG.redirectUrl) {
-          window.location.assign(CONFIG.redirectUrl);
-        }
-      }
-
-      function handleVerifiedSuccess() {
+      function markVerified(token) {
+        verifiedToken = token;
+        isVerifying = false;
+        pendingExecute = false;
         hideError();
-        setStatus('verified', 'Verificação concluída com sucesso.', 'check');
-        continueBtn.disabled = false;
-
-        if (CONFIG.redirectUrl && CONFIG.autoRedirectDelayMs > 0) {
-          var remainingSeconds = Math.ceil(CONFIG.autoRedirectDelayMs / 1000);
-          redirectNote.hidden = false;
-          redirectNote.textContent =
-            'A redirecionar automaticamente em ' + remainingSeconds + 's...';
-
-          countdownInterval = setInterval(function () {
-            remainingSeconds -= 1;
-            if (remainingSeconds > 0) {
-              redirectNote.textContent =
-                'A redirecionar automaticamente em ' + remainingSeconds + 's...';
-            } else {
-              clearInterval(countdownInterval);
-              countdownInterval = null;
-            }
-          }, 1000);
-
-          redirectTimer = setTimeout(proceedToDestination, CONFIG.autoRedirectDelayMs);
-        } else {
-          redirectNote.hidden = false;
-          redirectNote.textContent = 'Pode clicar em "Continuar" para prosseguir.';
-        }
-      }
-
-      async function verifyToken(token) {
-        if (!CONFIG.verifyEndpoint) {
-          handleVerifiedSuccess();
-          return;
-        }
-
-        setStatus('loading', 'A validar verificação...', 'spinner');
-        continueBtn.disabled = true;
-
-        try {
-          var response = await fetch(CONFIG.verifyEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ token: token })
-          });
-
-          if (!response.ok) {
-            throw new Error('HTTP ' + response.status);
-          }
-
-          var data = await response.json();
-          if (data && data.success) {
-            handleVerifiedSuccess();
-          } else {
-            showError(
-              'A validação falhou no servidor. Tente verificar novamente.',
-              true
-            );
-          }
-        } catch (err) {
-          showError(
-            'Não foi possível validar a resposta com o servidor. Verifique a sua ligação e tente novamente.',
-            true
-          );
-        }
+        setCheckboxState('verified');
+        turnstileDrawer.classList.remove('is-open');
+        statusNote.textContent = '';
+        continuePanel.hidden = false;
       }
 
       function getWidgetSize() {
         return window.innerWidth < 360 ? 'compact' : 'flexible';
       }
 
-      function renderWidget() {
+      function renderTurnstile() {
         if (!window.turnstile || typeof window.turnstile.render !== 'function') {
-          showError(
-            'O serviço de verificação não está disponível neste momento. Tente novamente.',
-            true
-          );
+          showError('O módulo oficial de verificação não está disponível.', true);
           return;
         }
 
-        hideError();
-        clearTimers();
-        continueBtn.disabled = true;
-        redirectNote.hidden = true;
-        setStatus('pending', 'A aguardar confirmação.', 'dot');
-        widgetSkeleton.hidden = true;
-
         if (widgetId !== null) {
-          window.turnstile.reset(widgetId);
+          widgetReady = true;
           return;
         }
 
@@ -689,60 +631,81 @@
           theme: 'light',
           size: getWidgetSize(),
           language: CONFIG.language,
+          execution: 'execute',
+          appearance: 'interaction-only',
           callback: function (token) {
-            verifyToken(token);
+            markVerified(token);
+          },
+          'before-interactive-callback': function () {
+            turnstileDrawer.classList.add('is-open');
+            statusNote.textContent = 'Conclua o desafio de segurança apresentado na caixa.';
+          },
+          'after-interactive-callback': function () {
+            turnstileDrawer.classList.remove('is-open');
           },
           'expired-callback': function () {
-            clearTimers();
-            continueBtn.disabled = true;
-            redirectNote.hidden = true;
-            setStatus(
-              'expired',
-              'A verificação expirou. Confirme novamente para continuar.',
-              'error'
-            );
+            verifiedToken = null;
+            isVerifying = false;
+            continuePanel.hidden = true;
+            setCheckboxState('idle');
+            statusNote.textContent = 'A verificação expirou. Marque novamente para continuar.';
           },
           'timeout-callback': function () {
-            showError(
-              'O tempo limite de verificação foi excedido. Tente novamente.',
-              true
-            );
+            showError('O tempo limite da verificação foi excedido. Tente novamente.', true);
           },
           'error-callback': function (errorCode) {
             showError(
-              'Ocorreu um erro ao validar a verificação (código ' +
-                (errorCode || 'desconhecido') +
-                '). Tente novamente.',
+              'Erro na verificação (código ' + (errorCode || 'desconhecido') + '). Tente novamente.',
               true
             );
             return true;
           },
           'unsupported-callback': function () {
             showError(
-              'O seu navegador não é compatível com este sistema de verificação. Atualize o navegador e tente novamente.',
+              'O navegador atual não suporta este sistema de verificação. Atualize-o para continuar.',
               false
             );
           }
         });
+
+        widgetReady = true;
+
+        if (pendingExecute) {
+          pendingExecute = false;
+          runTurnstileChallenge();
+        }
+      }
+
+      function runTurnstileChallenge() {
+        if (!widgetReady || widgetId === null || !window.turnstile) {
+          pendingExecute = true;
+          return;
+        }
+
+        try {
+          if (hasExecuted) {
+            window.turnstile.reset(widgetId);
+          }
+          hasExecuted = true;
+          window.turnstile.execute(widgetId);
+        } catch (err) {
+          showError('Não foi possível iniciar a verificação. Tente novamente.', true);
+        }
       }
 
       function loadTurnstileScript() {
         if (window.location.protocol === 'file:') {
-          widgetSkeleton.hidden = true;
           showError(
-            'A verificação oficial requer que a página seja aberta num servidor HTTP/HTTPS (ex.: localhost ou domínio publicado), não diretamente via ficheiro local.',
+            'Para executar a verificação real da Cloudflare Turnstile, abra esta página através de um servidor HTTP/HTTPS (ex.: localhost ou domínio publicado).',
             false
           );
           return;
         }
 
         if (window.turnstile && typeof window.turnstile.render === 'function') {
-          renderWidget();
+          renderTurnstile();
           return;
         }
-
-        setStatus('loading', 'A carregar verificação...', 'spinner');
-        widgetSkeleton.hidden = false;
 
         var existingScript = document.getElementById('cf-turnstile-script');
         if (existingScript) {
@@ -755,9 +718,8 @@
 
         scriptLoadTimer = setTimeout(function () {
           if (!window.turnstile) {
-            widgetSkeleton.hidden = true;
             showError(
-              'O carregamento da verificação demorou demasiado tempo. Verifique a sua ligação ou bloqueadores de conteúdo.',
+              'O carregamento do sistema de verificação demorou demasiado tempo. Verifique a sua ligação.',
               true
             );
           }
@@ -772,17 +734,16 @@
         script.onload = function () {
           clearTimeout(scriptLoadTimer);
           if (window.turnstile && typeof window.turnstile.ready === 'function') {
-            window.turnstile.ready(renderWidget);
+            window.turnstile.ready(renderTurnstile);
           } else {
-            renderWidget();
+            renderTurnstile();
           }
         };
 
         script.onerror = function () {
           clearTimeout(scriptLoadTimer);
-          widgetSkeleton.hidden = true;
           showError(
-            'Não foi possível carregar o módulo oficial de verificação. Verifique a ligação à internet e tente novamente.',
+            'Não foi possível carregar o módulo oficial de verificação. Verifique a ligação à internet.',
             true
           );
         };
@@ -790,15 +751,80 @@
         document.head.appendChild(script);
       }
 
-      continueBtn.addEventListener('click', proceedToDestination);
+      checkboxTrigger.addEventListener('click', function () {
+        if (verifiedToken || isVerifying) return;
+        if (window.location.protocol === 'file:') {
+          showError(
+            'Para executar a verificação real da Cloudflare Turnstile, abra esta página através de um servidor HTTP/HTTPS (ex.: localhost ou domínio publicado).',
+            false
+          );
+          return;
+        }
+
+        hideError();
+        isVerifying = true;
+        setCheckboxState('verifying');
+        statusNote.textContent = 'A verificar...';
+
+        if (!window.turnstile) {
+          pendingExecute = true;
+          loadTurnstileScript();
+          return;
+        }
+
+        runTurnstileChallenge();
+      });
 
       retryBtn.addEventListener('click', function () {
+        hideError();
+        verifiedToken = null;
+        isVerifying = false;
+        setCheckboxState('idle');
+        statusNote.textContent = 'Marque a caixa acima para confirmar que é humano.';
+
         if (widgetId !== null && window.turnstile) {
-          hideError();
-          setStatus('pending', 'A aguardar confirmação.', 'dot');
+          hasExecuted = false;
           window.turnstile.reset(widgetId);
         } else {
           loadTurnstileScript();
+        }
+      });
+
+      continueBtn.addEventListener('click', async function () {
+        if (!verifiedToken || isSubmitting) return;
+
+        if (!CONFIG.verifyEndpoint) {
+          window.location.assign(CONFIG.redirectUrl);
+          return;
+        }
+
+        isSubmitting = true;
+        continueBtn.disabled = true;
+        continueBtn.textContent = 'A validar...';
+
+        try {
+          var response = await fetch(CONFIG.verifyEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: verifiedToken })
+          });
+
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+
+          var data = await response.json();
+          if (data && data.success) {
+            window.location.assign(CONFIG.redirectUrl);
+          } else {
+            continueBtn.disabled = false;
+            continueBtn.textContent = 'Continuar';
+            showError('A validação falhou no servidor. Tente verificar novamente.', true);
+          }
+        } catch (err) {
+          continueBtn.disabled = false;
+          continueBtn.textContent = 'Continuar';
+          showError('Erro ao comunicar com o servidor de validação. Tente novamente.', true);
         }
       });
 
